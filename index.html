@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Veritas Ledger — Virtual Audit & Advisory</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><a class="brand" href="#home"><svg width="38" height="38" viewBox="0 0 40 40"><path d="M20 2 36 8v12c0 9-7 16-16 19C11 36 4 29 4 20V8z" fill="#b8893b"/><rect x="11" y="21" width="4" height="9" fill="#14213d"/><rect x="18" y="15" width="4" height="15" fill="#14213d"/><rect x="25" y="10" width="4" height="20" fill="#14213d"/></svg><div><b>Veritas Ledger</b><small>Virtual Audit &amp; Advisory</small></div></a>
+<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#analysis">Financial Analysis</a><a href="#dashboard">Dashboard</a><a href="#findings">Findings</a><a href="#report">Report</a></nav></header>
+<div class="banner">Academic simulation. Outputs are automated analytical reviews, not a statutory audit opinion or certification.</div>
+<main>
+<section id="home" class="view"><div class="hero"><small style="color:#e3b867;letter-spacing:.14em;text-transform:uppercase">Virtual Audit Firm · MBA Accounts Project</small><h1 style="margin-top:8px">Numbers examined.<br><em>Insight delivered.</em></h1><p>Veritas Ledger is a virtual audit and financial advisory practice. Enter two years of financial statements and receive comparative and common-size analysis, ratios, risk ratings, recommendations and a printable report.</p><a class="btn" href="#analysis">Start Financial Analysis</a><button class="btn s" onclick="loadDemo();location.hash='#dashboard'">Load Demo Data</button></div>
+<h2 class="sec">Key services</h2><div class="grid" id="svHome"></div><p><a href="#services">View all eight services →</a></p>
+<div class="grid"><div class="card"><h3>1 · Enter</h3><p>Fill the Balance Sheet and Income Statement for two financial years.</p></div><div class="card"><h3>2 · Analyse</h3><p>Ten ratios and comparative statements update instantly.</p></div><div class="card"><h3>3 · Report</h3><p>Review risks and recommendations, then print or save as PDF.</p></div></div></section>
+
+<section id="about" class="view"><h2>About Us</h2><p style="max-width:760px">Veritas Ledger is a fictional virtual audit and advisory firm created for an MBA Accounts project. We show how financial statement analysis can turn raw figures into risk-focused findings and practical advice.</p>
+<div class="grid"><div class="card"><h3>Mission</h3><p>To make rigorous financial analysis clear, fast and actionable for decision-makers.</p></div><div class="card"><h3>Vision</h3><p>A trusted advisory practice where every number is explained and every risk is visible.</p></div></div>
+<h2 class="sec">Our team <small style="font-size:12px;font-family:system-ui">(click a name to edit it)</small></h2><div class="grid" id="team"></div></section>
+
+<section id="services" class="view"><h2>Services</h2><div class="grid" id="svAll"></div></section>
+
+<section id="analysis" class="view"><h2>Client Financial Analysis <span class="demo" id="dm1" hidden></span></h2>
+<div class="card"><div class="bar"><div style="flex:2;min-width:180px"><label>Client name</label><input id="cn" placeholder="Client company name"></div><div><label>Currency</label><select id="cur"><option value="INR">₹ INR</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option></select></div><div><label>Previous year label</label><input id="y0" value="FY 2024-25"></div><div><label>Current year label</label><input id="y1" value="FY 2025-26"></div></div>
+<button class="btn sm" onclick="loadDemo()">Load Demo Data</button><button class="btn sm s" style="color:var(--ink)" onclick="resetAll()">Reset / Clear Data</button><small> Enter whole amounts in the chosen currency. Blank fields count as 0; negatives are rejected.</small><div id="warn"></div></div>
+<div class="two" style="margin-top:16px"><div class="card"><h3>Balance Sheet</h3><div class="tw"><table><thead><tr><th>Item</th><th class="y0"></th><th class="y1"></th></tr></thead><tbody id="fbs"></tbody></table></div></div><div class="card"><h3>Income Statement</h3><div class="tw"><table><thead><tr><th>Item</th><th class="y0"></th><th class="y1"></th></tr></thead><tbody id="fis"></tbody></table></div><div id="tot"></div></div></div>
+<div id="aOut"></div></section>
+
+<section id="dashboard" class="view"><h2>Financial Dashboard <span class="demo dmx" hidden></span></h2><div id="dOut"></div></section>
+<section id="findings" class="view"><h2>Risk Assessment &amp; Findings <span class="demo dmx" hidden></span></h2><div id="fOut"></div></section>
+<section id="report" class="view"><div class="noprint"><h2>Report</h2><button class="btn" onclick="downloadPDF()">Download PDF</button><button class="btn s" style="color:var(--ink)" onclick="window.print()">Print</button><button class="btn s" style="color:var(--ink)" onclick="buildReport()">Generate Financial Analysis Report</button><p class="mut">Use your browser’s print dialog and choose “Save as PDF” to download.</p></div><div class="sheet" id="rOut"></div></section>
+</main>
+<footer>© Veritas Ledger (fictional firm) · Analytical review only. No audit evidence has been obtained and no assurance is expressed.</footer>
+<script src="app.js"></script></body></html>
